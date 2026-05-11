@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://iv350r5xiwqq"]
+
+[ext_resource type="Script" uid="uid://hnwv0lp2rqr" path="res://scripts/title_screen.gd" id="1_vjb58"]
+[ext_resource type="Texture2D" uid="uid://cnx12pbcj11mx" path="res://sprites/TitleScreen.png" id="2_con2f"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mhnvy"]
+font_size = 64
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Menu" type="Control" unique_id=564369245]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleScreen" type="CanvasLayer" parent="." unique_id=87145005]
+script = ExtResource("1_vjb58")
+
+[node name="TitleScreen" type="TextureRect" parent="TitleScreen" unique_id=1385415365]
+anchors_preset = -1
+anchor_left = -0.5
+anchor_top = -0.50200003
+anchor_right = 0.5
+anchor_bottom = 0.70400006
+offset_left = 576.0
+offset_top = 325.29602
+offset_right = 576.0
+offset_bottom = 191.80795
+texture = ExtResource("2_con2f")
+
+[node name="CenterContainer" type="CenterContainer" parent="TitleScreen/TitleScreen" unique_id=1036325939]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TitleScreen/TitleScreen/CenterContainer" unique_id=1799822622]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TitleScreen/TitleScreen/CenterContainer/VBoxContainer" unique_id=1704215083]
+layout_mode = 2
+text = "Pie Runner"
+label_settings = SubResource("LabelSettings_mhnvy")
+
+[node name="StartButton" type="Button" parent="TitleScreen/TitleScreen/CenterContainer/VBoxContainer" unique_id=868375884]
+layout_mode = 2
+text = "Start"
+
+[node name="CreditsButton" type="Button" parent="TitleScreen/TitleScreen/CenterContainer/VBoxContainer" unique_id=978150628]
+layout_mode = 2
+text = "Credits"
+
+[node name="QuitButton" type="Button" parent="TitleScreen/TitleScreen/CenterContainer/VBoxContainer" unique_id=1262758509]
+layout_mode = 2
+text = "Quit"
+
+[node name="Intro" type="ColorRect" parent="TitleScreen" unique_id=106751786]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="TitleScreen/Intro" unique_id=1156868122]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TitleScreen/Intro/CenterContainer" unique_id=1395428180]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TitleScreen/Intro/CenterContainer/VBoxContainer" unique_id=2065125604]
+layout_mode = 2
+text = "It's a beautiful sunny morning and you go on your usual daily run.
+You greet your neighbors and whistle in tune with the birds, when suddenly your attention shifts. What is that smell? Is that... apple pie?
+You cannot help but to follow the source of this smell. It is your favorite after all.
+
+Finally, you locate the pie unattended on a windowsill.
+You are unable to resist. You reach out!
+Your vision fades to black...
+
+Unable to recognize your surroundings, a woman appears before you...
+\"I cannot believe you! You would steal pie from a poor old lady? Fine! You want pie? Let me make you a pie...\""
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="TitleScreen/Intro/CenterContainer/VBoxContainer" unique_id=1992129318]
+layout_mode = 2
+text = "Start"
+
+[node name="Credits" type="ColorRect" parent="TitleScreen" unique_id=358635317]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="TitleScreen/Credits" unique_id=1261747065]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TitleScreen/Credits/CenterContainer" unique_id=922347943]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="TitleScreen/Credits/CenterContainer/VBoxContainer" unique_id=820856600]
+layout_mode = 2
+text = "CREDITS
+
+SFX
+Step (wood) - leohpaz - https://opengameart.org/content/12-player-movement-sfx - CC BY 4.0.
+Slime ultimate the best - https://opengameart.org/content/slime-ultimate-the-best - CC0
+
+BACKGROUND MUSIC
+Chase - Ted Kerr - https://opengameart.org/content/chase - CC0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BackButton" type="Button" parent="TitleScreen/Credits/CenterContainer/VBoxContainer" unique_id=1655515567]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="TitleScreen/TitleScreen/CenterContainer/VBoxContainer/StartButton" to="TitleScreen" method="_on_title_start_button_pressed"]
+[connection signal="pressed" from="TitleScreen/TitleScreen/CenterContainer/VBoxContainer/CreditsButton" to="TitleScreen" method="_on_credits_button_pressed"]
+[connection signal="pressed" from="TitleScreen/TitleScreen/CenterContainer/VBoxContainer/QuitButton" to="TitleScreen" method="_on_quit_button_pressed"]
+[connection signal="pressed" from="TitleScreen/Intro/CenterContainer/VBoxContainer/StartButton" to="TitleScreen" method="_on_intro_start_button_pressed"]
+[connection signal="pressed" from="TitleScreen/Credits/CenterContainer/VBoxContainer/BackButton" to="TitleScreen" method="_on_credits_back_button_pressed"]

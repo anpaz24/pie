@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dxa636muoofwc"]
+
+[ext_resource type="Script" uid="uid://bxihn78r8d4sd" path="res://scripts/rolling_pin.gd" id="1_0e762"]
+[ext_resource type="Texture2D" uid="uid://ccwfucdqht6ns" path="res://sprites/Rolling Pin.png" id="2_5uklj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0e762"]
+atlas = ExtResource("2_5uklj")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flef5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0e762")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_cnl1k"]
+radius = 33.81197
+height = 107.59918
+
+[sub_resource type="Animation" id="Animation_0e762"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_5uklj"]
+resource_name = "default"
+length = 0.33
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.15, 0.85)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.33),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 0.17453292519943295]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nwtrr"]
+_data = {
+&"RESET": SubResource("Animation_0e762"),
+&"default": SubResource("Animation_5uklj")
+}
+
+[node name="RollingPin" type="Area2D" unique_id=1651323270]
+z_index = 3
+collision_layer = 2
+script = ExtResource("1_0e762")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1471928183]
+sprite_frames = SubResource("SpriteFrames_flef5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1634651675]
+rotation = 0.98701024
+shape = SubResource("CapsuleShape2D_cnl1k")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=877746703]
+rect = Rect2(-48, -48, 104, 96)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=484717965]
+libraries/ = SubResource("AnimationLibrary_nwtrr")
+autoplay = &"default"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

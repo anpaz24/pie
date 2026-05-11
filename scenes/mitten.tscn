@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://djdwluwhvcqpv"]
+
+[ext_resource type="Script" uid="uid://bokdy3ctgvsko" path="res://scripts/mitten.gd" id="1_jaxsy"]
+[ext_resource type="Texture2D" uid="uid://bvvs6do2vsvn8" path="res://sprites/Mitten.png" id="1_lgj4r"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jaxsy"]
+atlas = ExtResource("1_lgj4r")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fd7es"]
+atlas = ExtResource("1_lgj4r")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nbqh8"]
+atlas = ExtResource("1_lgj4r")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p7upg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jaxsy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fd7es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nbqh8")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_h5ric"]
+radius = 32.0
+
+[node name="Mitten" type="Area2D" unique_id=2036873152]
+z_index = 3
+collision_layer = 2
+script = ExtResource("1_jaxsy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=915513123]
+position = Vector2(-4, 4)
+sprite_frames = SubResource("SpriteFrames_p7upg")
+autoplay = "default"
+frame_progress = 0.6481371
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=143623453]
+shape = SubResource("CircleShape2D_h5ric")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

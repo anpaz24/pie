@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://da5sjc8cgsddu"]
+
+[ext_resource type="Texture2D" uid="uid://dggkrho106kqw" path="res://sprites/Napkin.png" id="1_ba0x2"]
+[ext_resource type="Script" uid="uid://dqshbmjqtfrac" path="res://scripts/platform.gd" id="1_nlgqw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlgqw"]
+atlas = ExtResource("1_ba0x2")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_507ja"]
+atlas = ExtResource("1_ba0x2")
+region = Rect2(100, 0, 100, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1ckp"]
+atlas = ExtResource("1_ba0x2")
+region = Rect2(0, 100, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u7qrw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlgqw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_507ja")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1ckp")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
+}]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_nlgqw"]
+a = Vector2(40, -8)
+b = Vector2(-40, -8)
+
+[node name="Platform" type="AnimatableBody2D" unique_id=1657824406]
+collision_layer = 8
+collision_mask = 11
+script = ExtResource("1_nlgqw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1049861890]
+sprite_frames = SubResource("SpriteFrames_u7qrw")
+autoplay = "default"
+frame_progress = 0.40219787
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1426426217]
+z_index = -1
+shape = SubResource("SegmentShape2D_nlgqw")
+one_way_collision = true
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=249894697]
+rect = Rect2(-48, -16, 96, 40)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

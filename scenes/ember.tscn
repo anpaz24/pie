@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c0edclbuup3bn"]
+
+[ext_resource type="Texture2D" uid="uid://8pteomkid3qn" path="res://sprites/Ember.png" id="1_fibi0"]
+[ext_resource type="Script" uid="uid://c0a7osc1a1w0" path="res://scripts/ember.gd" id="1_p4v4c"]
+[ext_resource type="Texture2D" uid="uid://ed1m24bj7b5d" path="res://sprites/2d_lights_and_shadows_neutral_point_light.webp" id="3_kiceu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4v4c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kiceu"]
+atlas = ExtResource("1_fibi0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rn7pl"]
+atlas = ExtResource("1_fibi0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_edtna"]
+atlas = ExtResource("1_fibi0")
+region = Rect2(0, 32, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d38cc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kiceu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rn7pl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_edtna")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Ember" type="Area2D" unique_id=100242143]
+z_index = 3
+collision_layer = 2
+script = ExtResource("1_p4v4c")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1247424994]
+shape = SubResource("CircleShape2D_p4v4c")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=647648515]
+sprite_frames = SubResource("SpriteFrames_d38cc")
+autoplay = "default"
+frame_progress = 0.32710487
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1929067710]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=467881837]
+position = Vector2(0.99999845, -1.0000019)
+scale = Vector2(0.17968747, 0.1796875)
+energy = 0.5
+texture = ExtResource("3_kiceu")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

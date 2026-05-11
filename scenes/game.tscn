@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://cftbispwfd6um"]
+
+[ext_resource type="Script" uid="uid://dwfkms1j5bmg1" path="res://scripts/game.gd" id="1_gee14"]
+[ext_resource type="PackedScene" uid="uid://d12g0akgjhea7" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://fk6a6dxppu6c" path="res://sprites/Floor.png" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://2ny1y1f6s76f" path="res://scripts/ground.gd" id="3_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://cw0u3cf6ua7hr" path="res://sprites/Back.png" id="4_u5sy4"]
+[ext_resource type="Script" uid="uid://clwetki510gfm" path="res://scripts/bullets.gd" id="5_p57ef"]
+[ext_resource type="Script" uid="uid://rrkmt8a7qkeb" path="res://scripts/user_interface.gd" id="6_gee14"]
+[ext_resource type="AudioStream" uid="uid://cl5igmqd8l5oh" path="res://audio/Chase.mp3" id="8_gee14"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p57ef"]
+size = Vector2(1152, 328)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0tnpc"]
+load_path = "res://.godot/imported/2d_lights_and_shadows_neutral_point_light.webp-1d8026b39500971013cfebc60c6062c7.ctex"
+
+[sub_resource type="LabelSettings" id="LabelSettings_u5sy4"]
+font_size = 22
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Curve2D" id="Curve2D_u5sy4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -576, -329.15097, 0, 0, 0, 0, 576.0001, -329.15097)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_gee14"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -583.99994, -327.07217, 0, 0, 0, 0, 576.00006, -327.07217, 0, 0, 0, 0, 576.00006, 463.99994, 0, 0, 0, 0, -584, 464, 0, 0, 0, 0, -584, -320, 0, 0, 0, 0, -584, -320)
+}
+point_count = 6
+
+[sub_resource type="Curve2D" id="Curve2D_0tnpc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 576, 32, 0, 0, 0, 0, 576, -92)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_vtaks"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 608, 96, 0, 0, 0, 0, 608, -288)
+}
+point_count = 2
+
+[node name="Game" type="Node2D" unique_id=1304586642]
+script = ExtResource("1_gee14")
+
+[node name="Map" type="Node2D" parent="." unique_id=894627393]
+
+[node name="Ground" type="AnimatableBody2D" parent="Map" unique_id=515460245]
+position = Vector2(0, 128)
+collision_layer = 8
+script = ExtResource("3_lbhrr")
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/Ground" unique_id=1779404799]
+texture_repeat = 2
+texture = ExtResource("1_yqjtg")
+polygon = PackedVector2Array(-576, 0, 576, 0, 576, 328, -576, 328)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ground" unique_id=1544507098]
+position = Vector2(0, 164)
+shape = SubResource("RectangleShape2D_p57ef")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="Map/Ground" unique_id=230369862]
+position = Vector2(561, 15)
+
+[node name="Line2D" type="Line2D" parent="Map/Ground" unique_id=1442439178]
+points = PackedVector2Array(-576, 0, 576, 0)
+width = 1.0
+default_color = Color(0, 0, 0, 1)
+
+[node name="Background" type="Node2D" parent="Map" unique_id=469328171]
+modulate = Color(0.58907074, 0.63287115, 0.93111235, 1)
+
+[node name="Back" type="Parallax2D" parent="Map/Background" unique_id=274923755]
+z_index = -1
+repeat_size = Vector2(1152, 0)
+
+[node name="Polygon2D" type="Polygon2D" parent="Map/Background/Back" unique_id=708463023]
+texture_filter = 1
+texture_repeat = 2
+position = Vector2(576, -335)
+scale = Vector2(1, 1.0074627)
+texture = ExtResource("4_u5sy4")
+polygon = PackedVector2Array(-576, -6, 0, -6, 576, -6, 576, 664, -576, 664)
+
+[node name="CanvasModulate" type="CanvasModulate" parent="Map" unique_id=1899911024]
+color = Color(0.7100457, 0.94019914, 0.99999994, 1)
+
+[node name="PointLight2D" type="PointLight2D" parent="Map" unique_id=1311619100]
+position = Vector2(0, -100)
+scale = Vector2(349.87, 349.87)
+color = Color(0.99999994, 0.7432748, 0.36124778, 1)
+energy = 0.79
+texture = SubResource("CompressedTexture2D_0tnpc")
+texture_scale = 0.01
+
+[node name="Player" parent="." unique_id=1847215875 instance=ExtResource("1_uwrxv")]
+position = Vector2(0, 128)
+collision_mask = 15
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1148229883]
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=598861196]
+script = ExtResource("6_gee14")
+
+[node name="TimerLabel" type="Label" parent="UserInterface" unique_id=746911672]
+unique_name_in_owner = true
+offset_left = 15.0
+offset_top = 14.0
+offset_right = 61.0
+offset_bottom = 37.0
+text = "timer label"
+
+[node name="LifeLabel" type="Label" parent="UserInterface" unique_id=2024959692]
+unique_name_in_owner = true
+offset_left = 15.0
+offset_top = 37.0
+offset_right = 81.0
+offset_bottom = 60.0
+text = "life label"
+
+[node name="PauseOverlay" type="ColorRect" parent="UserInterface" unique_id=544964138]
+process_mode = 2
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.9442685, 0.96072215, 0.99999994, 0.7019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="UserInterface/PauseOverlay" unique_id=295714668]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0070001
+anchor_bottom = 1.0
+offset_right = -8.064087
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UserInterface/PauseOverlay/CenterContainer" unique_id=839443406]
+layout_mode = 2
+
+[node name="PauseLabel" type="Label" parent="UserInterface/PauseOverlay/CenterContainer/VBoxContainer" unique_id=2855209]
+layout_mode = 2
+text = "Game Paused"
+label_settings = SubResource("LabelSettings_u5sy4")
+
+[node name="ResumeButton" type="Button" parent="UserInterface/PauseOverlay/CenterContainer/VBoxContainer" unique_id=472452477]
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="UserInterface/PauseOverlay/CenterContainer/VBoxContainer" unique_id=498432519]
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="UserInterface/PauseOverlay/CenterContainer/VBoxContainer" unique_id=2007903546]
+layout_mode = 2
+text = "Quit"
+
+[node name="Bullets" type="Node" parent="." unique_id=25725502]
+script = ExtResource("5_p57ef")
+
+[node name="BulletTimer" type="Timer" parent="Bullets" unique_id=218298338]
+
+[node name="TopPath" type="Path2D" parent="Bullets" unique_id=1108211341]
+position = Vector2(-4.2915344e-05, -145.15465)
+scale = Vector2(0.99999994, 0.5463917)
+curve = SubResource("Curve2D_u5sy4")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Bullets/TopPath" unique_id=1010572545]
+position = Vector2(-576, -329.15097)
+
+[node name="BorderPath" type="Path2D" parent="Bullets" unique_id=312088369]
+position = Vector2(3.9723516, -3.2652893)
+scale = Vector2(0.99310344, 0.9897959)
+curve = SubResource("Curve2D_gee14")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Bullets/BorderPath" unique_id=291469100]
+position = Vector2(-583.99994, -327.07217)
+
+[node name="PlatformPath" type="Path2D" parent="Bullets" unique_id=600382303]
+position = Vector2(16, 0)
+curve = SubResource("Curve2D_0tnpc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Bullets/PlatformPath" unique_id=873156354]
+position = Vector2(576, 32)
+rotation = -1.5707964
+
+[node name="RightPath" type="Path2D" parent="Bullets" unique_id=855393956]
+curve = SubResource("Curve2D_vtaks")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Bullets/RightPath" unique_id=507887110]
+position = Vector2(608, 96)
+rotation = -1.5707964
+
+[node name="FloorMarker" type="Marker2D" parent="Bullets" unique_id=1723212819]
+position = Vector2(649, 127)
+
+[node name="MapBorder" type="StaticBody2D" parent="." unique_id=442352161]
+collision_layer = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MapBorder" unique_id=236842144]
+build_mode = 1
+polygon = PackedVector2Array(-577, 327, -576, -324, 576, -324, 576, 324)
+
+[node name="CountdownTimer" type="Timer" parent="." unique_id=1566583290]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=879186050]
+stream = ExtResource("8_gee14")
+autoplay = true
+
+[node name="LagPreventer" type="Node2D" parent="." unique_id=1797771575]
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="LagPreventer" unique_id=1825534520]
+
+[connection signal="screen_entered" from="Map/Ground/VisibleOnScreenNotifier2D" to="Map/Ground" method="_on_visible_on_screen_notifier_2d_screen_entered"]
+[connection signal="screen_exited" from="Map/Ground/VisibleOnScreenNotifier2D" to="Map/Ground" method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="pressed" from="UserInterface/PauseOverlay/CenterContainer/VBoxContainer/ResumeButton" to="UserInterface" method="unpause"]
+[connection signal="pressed" from="UserInterface/PauseOverlay/CenterContainer/VBoxContainer/RestartButton" to="UserInterface" method="reload_level"]
+[connection signal="pressed" from="UserInterface/PauseOverlay/CenterContainer/VBoxContainer/QuitButton" to="UserInterface" method="quit_game"]
+[connection signal="timeout" from="Bullets/BulletTimer" to="Bullets" method="_on_bullet_timer_timeout"]
+[connection signal="timeout" from="CountdownTimer" to="." method="_on_countdown_timer_timeout"]

@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://f42g588k2d6m"]
+
+[ext_resource type="Texture2D" uid="uid://b1u62mb6veh8f" path="res://sprites/Fork.png" id="1_5ebg1"]
+[ext_resource type="Script" uid="uid://bnbyrcp5tktjw" path="res://scripts/fork.gd" id="1_6dqu0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6dqu0"]
+radius = 15.0
+height = 40.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x2bp2"]
+atlas = ExtResource("1_5ebg1")
+region = Rect2(0, 0, 50, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dv354"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x2bp2")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Fork" type="Area2D" unique_id=837560526]
+z_index = 4
+collision_layer = 2
+script = ExtResource("1_6dqu0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2113861155]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_6dqu0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1583006954]
+position = Vector2(-31, 0)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_dv354")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1851172198]
+rect = Rect2(-80, -16, 104, 32)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

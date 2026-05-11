@@ -1,0 +1,527 @@
+[gd_scene format=3 uid="uid://do43ar8yy3567"]
+
+[ext_resource type="Script" uid="uid://c7gq5rfrs80lt" path="res://scripts/splatter.gd" id="1_4gf8v"]
+[ext_resource type="Texture2D" uid="uid://cc84s4keqg6m" path="res://sprites/Splatter.png" id="1_bauxg"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_4gf8v"]
+a = Vector2(11.000002, 48)
+b = Vector2(10.999998, -48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gf8v"]
+atlas = ExtResource("1_bauxg")
+region = Rect2(100, 50, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uw5l4"]
+atlas = ExtResource("1_bauxg")
+region = Rect2(0, 100, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hoa2a"]
+atlas = ExtResource("1_bauxg")
+region = Rect2(0, 50, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_in4w7"]
+atlas = ExtResource("1_bauxg")
+region = Rect2(0, 0, 100, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jhlvm"]
+atlas = ExtResource("1_bauxg")
+region = Rect2(100, 0, 100, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_in4w7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gf8v")
+}],
+"loop": true,
+"name": &"ceiling",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uw5l4")
+}],
+"loop": true,
+"name": &"drop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hoa2a")
+}],
+"loop": true,
+"name": &"floor_active",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_in4w7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jhlvm")
+}],
+"loop": true,
+"name": &"floor_default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_wy6jk"]
+resource_name = "FALL"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CollisionShape2D:disabled")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_4gf8v"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"floor_default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AnimatedSprite2D:frame")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:freeze")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("CollisionShape2D:shape")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("SegmentShape2D_4gf8v")]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("CollisionShape2D:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 13)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("AnimatedSprite2D:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 24)]
+}
+
+[sub_resource type="Animation" id="Animation_uw5l4"]
+resource_name = "ceiling"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"ceiling"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.905, 1.5)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:freeze")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AnimatedSprite2D:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 24), Vector2(0, 38)]
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4gf8v"]
+radius = 16.03122
+
+[sub_resource type="Animation" id="Animation_hoa2a"]
+resource_name = "drop"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"drop"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.905, 1.5)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:shape")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [SubResource("CircleShape2D_4gf8v")]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CollisionShape2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 31.455)]
+}
+
+[sub_resource type="Animation" id="Animation_in4w7"]
+resource_name = "floor_active"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"floor_active"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.905, 1.05)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_jhlvm"]
+resource_name = "floor_default"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:animation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [&"floor_default"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.905, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0, 1]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Area2D/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wy6jk"]
+_data = {
+&"FALL": SubResource("Animation_wy6jk"),
+&"RESET": SubResource("Animation_4gf8v"),
+&"ceiling": SubResource("Animation_uw5l4"),
+&"drop": SubResource("Animation_hoa2a"),
+&"floor_active": SubResource("Animation_in4w7"),
+&"floor_default": SubResource("Animation_jhlvm")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4gf8v"]
+animation = &"ceiling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_uw5l4"]
+animation = &"drop"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_thseb"]
+animation = &"FALL"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hoa2a"]
+animation = &"floor_active"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_in4w7"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jhlvm"]
+graph_offset = Vector2(-180.62906, 55.558594)
+nodes/output/position = Vector2(560, 120)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_hoa2a")
+nodes/Animation/position = Vector2(120, 120)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_in4w7")
+nodes/TimeScale/position = Vector2(340, 140)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_in4w7"]
+animation = &"floor_default"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jhlvm"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_thseb"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4gf8v"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wy6jk"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_40g7k"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_uw5l4"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mwvb1"]
+states/Ceiling/node = SubResource("AnimationNodeAnimation_4gf8v")
+states/Ceiling/position = Vector2(373, 57)
+states/Drop/node = SubResource("AnimationNodeAnimation_uw5l4")
+states/Drop/position = Vector2(523, 66)
+states/FALL/node = SubResource("AnimationNodeAnimation_thseb")
+states/FALL/position = Vector2(667, 188)
+states/FloorActive/node = SubResource("AnimationNodeBlendTree_jhlvm")
+states/FloorActive/position = Vector2(301, 193)
+states/FloorDefault/node = SubResource("AnimationNodeAnimation_in4w7")
+states/FloorDefault/position = Vector2(482, 193)
+transitions = ["Start", "Ceiling", SubResource("AnimationNodeStateMachineTransition_jhlvm"), "Drop", "FloorDefault", SubResource("AnimationNodeStateMachineTransition_thseb"), "Ceiling", "Drop", SubResource("AnimationNodeStateMachineTransition_4gf8v"), "FloorDefault", "FloorActive", SubResource("AnimationNodeStateMachineTransition_wy6jk"), "FloorActive", "FloorDefault", SubResource("AnimationNodeStateMachineTransition_40g7k"), "FloorDefault", "FALL", SubResource("AnimationNodeStateMachineTransition_uw5l4")]
+graph_offset = Vector2(0, 27.037651)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4gf8v"]
+size = Vector2(24, 64)
+
+[node name="Splatter" type="RigidBody2D" unique_id=1492141606]
+collision_layer = 2
+collision_mask = 11
+contact_monitor = true
+max_contacts_reported = 1
+angular_damp = 25.0
+script = ExtResource("1_4gf8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=157930435]
+position = Vector2(0, 13)
+rotation = 1.5707964
+shape = SubResource("SegmentShape2D_4gf8v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=470107482]
+z_index = 1
+position = Vector2(0, 24)
+sprite_frames = SubResource("SpriteFrames_in4w7")
+animation = &"floor_default"
+autoplay = "ceiling"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=394901750]
+libraries/ = SubResource("AnimationLibrary_wy6jk")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=874791028]
+tree_root = SubResource("AnimationNodeStateMachine_mwvb1")
+anim_player = NodePath("../AnimationPlayer")
+parameters/FloorActive/TimeScale/scale = 2.0
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1524496858]
+position = Vector2(0, 24)
+rect = Rect2(-48, -24, 96, 48)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1876685553]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=541569129]
+position = Vector2(6.556708e-08, 12)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_4gf8v")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
