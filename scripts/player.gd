@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 	# Get the input direction and handle the movement/deceleration.
 
 	var direction := Input.get_axis("move_left", "move_right")
-	if direction and not is_dazed:
+	if direction and not is_dazed and not Input.is_action_pressed("crouch"):
 		velocity.x = move_toward(velocity.x, direction * speed, speed/30)
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed/30)
@@ -43,6 +43,8 @@ func _physics_process(delta: float) -> void:
 		anim_tree.get("parameters/playback").travel("Dazed")
 	elif not is_on_floor(): # Jumping
 		anim_tree.get("parameters/playback").travel("Jump")
+	elif Input.is_action_pressed("crouch"): # Crouching
+		anim_tree.get("parameters/playback").travel("Crouch")
 	elif direction: # Running
 		sprite.flip_h = direction < 0.0
 		anim_tree.set("parameters/Move/BlendSpace1D/blend_position", (abs(velocity.x)/max_speed))

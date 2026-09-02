@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://djdwluwhvcqpv"]
 
-[ext_resource type="Script" uid="uid://bokdy3ctgvsko" path="res://scripts/mitten.gd" id="1_jaxsy"]
+[ext_resource type="Script" uid="uid://bokdy3ctgvsko" path="res://scripts/bullets/mitten.gd" id="1_jaxsy"]
 [ext_resource type="Texture2D" uid="uid://bvvs6do2vsvn8" path="res://sprites/Mitten.png" id="1_lgj4r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jaxsy"]

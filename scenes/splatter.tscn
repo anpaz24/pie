@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://do43ar8yy3567"]
 
-[ext_resource type="Script" uid="uid://c7gq5rfrs80lt" path="res://scripts/splatter.gd" id="1_4gf8v"]
+[ext_resource type="Script" uid="uid://c7gq5rfrs80lt" path="res://scripts/bullets/splatter.gd" id="1_4gf8v"]
 [ext_resource type="Texture2D" uid="uid://cc84s4keqg6m" path="res://sprites/Splatter.png" id="1_bauxg"]
 
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_4gf8v"]

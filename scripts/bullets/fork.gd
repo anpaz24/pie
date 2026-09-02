@@ -1,12 +1,17 @@
 extends Area2D
+class_name Bullet
 
 
-const SPEED = 350
+@export var SPEED = 350
+@export var HOMING = 0
+
 var direction = Vector2.ZERO
 var target = null
 
 
 func start(_origin, _target):
+	SPEED = SPEED * randf_range(0.75, 1.5)
+	
 	global_transform.origin = _origin
 	target = _target
 	

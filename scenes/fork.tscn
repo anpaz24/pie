@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://f42g588k2d6m"]
 
 [ext_resource type="Texture2D" uid="uid://b1u62mb6veh8f" path="res://sprites/Fork.png" id="1_5ebg1"]
-[ext_resource type="Script" uid="uid://bnbyrcp5tktjw" path="res://scripts/fork.gd" id="1_6dqu0"]
+[ext_resource type="Script" uid="uid://bnbyrcp5tktjw" path="res://scripts/bullets/fork.gd" id="1_6dqu0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6dqu0"]
 radius = 15.0

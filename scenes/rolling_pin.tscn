@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dxa636muoofwc"]
 
-[ext_resource type="Script" uid="uid://bxihn78r8d4sd" path="res://scripts/rolling_pin.gd" id="1_0e762"]
+[ext_resource type="Script" uid="uid://bxihn78r8d4sd" path="res://scripts/bullets/rolling_pin.gd" id="1_0e762"]
 [ext_resource type="Texture2D" uid="uid://ccwfucdqht6ns" path="res://sprites/Rolling Pin.png" id="2_5uklj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0e762"]

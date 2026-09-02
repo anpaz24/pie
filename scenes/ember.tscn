@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c0edclbuup3bn"]
 
 [ext_resource type="Texture2D" uid="uid://8pteomkid3qn" path="res://sprites/Ember.png" id="1_fibi0"]
-[ext_resource type="Script" uid="uid://c0a7osc1a1w0" path="res://scripts/ember.gd" id="1_p4v4c"]
+[ext_resource type="Script" uid="uid://c0a7osc1a1w0" path="res://scripts/bullets/ember.gd" id="1_p4v4c"]
 [ext_resource type="Texture2D" uid="uid://ed1m24bj7b5d" path="res://sprites/2d_lights_and_shadows_neutral_point_light.webp" id="3_kiceu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_p4v4c"]
